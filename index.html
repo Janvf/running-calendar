@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Race Calendar · Belgium · Netherlands · France · 2026–27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1726;--ink-2:#1B2740;--paper:#F6F4EE;--paper-2:#FFFFFF;--line:#D9D5C9;--muted:#6A6F7A;
+    --be:#E0A82E;--nl:#E8722A;--fr:#2D6CDF;
+    --shadow:0 1px 0 rgba(14,23,38,.04), 0 8px 24px -16px rgba(14,23,38,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  .mono{font-family:"Space Mono",ui-monospace,monospace}
+  header{background:var(--ink);color:var(--paper);padding:38px 22px 30px}
+  .wrap{max-width:1080px;margin:0 auto}
+  .eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#9FB3D8;margin:0 0 14px}
+  h1{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.02em;font-size:clamp(30px,5.4vw,52px);line-height:1.02;margin:0 0 14px}
+  h1 .yr{color:#9FB3D8;font-weight:500}
+  .lede{max-width:62ch;color:#C7CEDA;font-size:15.5px;margin:0 0 22px}
+  .legend{display:flex;flex-wrap:wrap;gap:16px 18px;align-items:center;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.04em}
+  .legend .k{display:inline-flex;align-items:center;gap:8px;color:#C7CEDA}
+  .dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .dot.be{background:var(--be)} .dot.nl{background:var(--nl)} .dot.fr{background:var(--fr)}
+  .legend .tent{border:1px dashed #6E7C97;border-radius:3px;width:12px;height:12px;display:inline-block}
+  .stats{display:flex;gap:30px;margin-top:24px;flex-wrap:wrap}
+  .stat .num{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:30px;line-height:1}
+  .stat .lab{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9FB3D8;margin-top:6px}
+  .controls{position:sticky;top:0;z-index:20;background:rgba(246,244,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .controls .inner{max-width:1080px;margin:0 auto;padding:14px 22px;display:flex;gap:14px 22px;flex-wrap:wrap;align-items:center}
+  .group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .group > .glab{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+  .chip{border:1px solid var(--line);background:var(--paper-2);color:var(--ink);font-family:"Space Mono",monospace;font-size:12.5px;letter-spacing:.02em;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.16s ease;white-space:nowrap}
+  .chip:hover{border-color:#B9B4A6}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip.be[aria-pressed="true"]{background:var(--be);border-color:var(--be);color:#3a2c00}
+  .chip.nl[aria-pressed="true"]{background:var(--nl);border-color:var(--nl);color:#3a1a00}
+  .chip.fr[aria-pressed="true"]{background:var(--fr);border-color:var(--fr);color:#fff}
+  .search{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:6px 14px}
+  .search input{border:0;outline:0;background:transparent;font-family:"Inter";font-size:14px;width:100%;color:var(--ink)}
+  .search svg{flex:none;opacity:.5}
+  main{max-width:1080px;margin:0 auto;padding:8px 22px 80px}
+  .yearhead{display:flex;align-items:baseline;gap:14px;margin:38px 0 6px}
+  .yearhead h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:44px;letter-spacing:-.02em;margin:0}
+  .yearhead .sub{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .yearrule{height:2px;background:var(--ink);opacity:.12;margin:0 0 6px}
+  .month{margin:26px 0 0}
+  .monthhead{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+  .monthhead .m{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px;letter-spacing:.01em}
+  .monthhead .ct{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+  .monthhead .ln{flex:1;height:1px;background:var(--line)}
+  .rows{display:grid;gap:10px}
+  .card{display:grid;grid-template-columns:64px 6px 1fr;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .14s ease, box-shadow .14s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(14,23,38,.04),0 16px 30px -18px rgba(14,23,38,.45)}
+  .bib{padding:11px 6px 9px;text-align:center;position:relative;border-right:1px dashed var(--line);background:linear-gradient(180deg,#fff,#FCFAF4)}
+  .bib .d{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:24px;line-height:1}
+  .bib .wd{font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .bib .mo{font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:1px}
+  .bib.tent .d::before{content:"≈";font-size:14px;color:var(--muted);vertical-align:6px;margin-right:1px}
+  .bib.tent{border-right-style:dotted;background:repeating-linear-gradient(135deg,#fff,#fff 6px,#FAF6EC 6px,#FAF6EC 12px)}
+  .bib .holes{position:absolute;top:6px;left:0;right:0;display:flex;justify-content:center;gap:14px}
+  .bib .holes span{width:4px;height:4px;border-radius:50%;background:var(--line)}
+  .stripe{width:6px}
+  .stripe.be{background:var(--be)} .stripe.nl{background:var(--nl)} .stripe.fr{background:var(--fr)}
+  .body{padding:11px 16px 12px;min-width:0}
+  .name{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:16px;letter-spacing:-.01em;line-height:1.2;margin:0 0 6px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+  .badge{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--ink-2)}
+  .badge.cat-marathon{background:#EAF0FB;border-color:#CFE0F7}
+  .badge.cat-half{background:#FBF0EA;border-color:#F4DCCB}
+  .badge.cat-road{background:#F1EEDD;border-color:#E4DDBE}
+  .badge.cat-trail{background:#E7F1E6;border-color:#CFE3CC}
+  .badge.cat-ultra{background:#EDE7F3;border-color:#D9CCE8}
+  .place{font-size:13px;color:var(--muted)}
+  .ppl{margin-left:auto;font-family:"Space Mono",monospace;font-size:12.5px;color:var(--ink);white-space:nowrap}
+  .ppl .ic{opacity:.45;margin-right:5px}
+  .pill{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.04em;border-radius:6px;padding:1px 7px;border:1px solid}
+  .pill.p{background:#FCE9DA;border-color:#F1C9A6;color:#8a4b16}
+  .pill.e{background:#FFF3CF;border-color:#EAD79A;color:#7a5c00}
+  .empty{display:none;text-align:center;padding:60px 20px;color:var(--muted);font-family:"Space Mono",monospace}
+  .empty.show{display:block}
+  footer{max-width:1080px;margin:0 auto;padding:0 22px 70px;color:var(--muted);font-size:12.5px}
+  footer .note{border-top:1px solid var(--line);padding-top:18px;max-width:84ch;line-height:1.65}
+  footer b{color:var(--ink)}
+  @media(max-width:560px){.card{grid-template-columns:54px 5px 1fr}.bib .d{font-size:20px}.ppl{margin-left:0;width:100%}.yearhead h2{font-size:34px}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+  :focus-visible{outline:2px solid var(--fr);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Start list · 76 races · 3 countries · re-verified Jun 2026</p>
+    <h1>The biggest road &amp; trail races<br>of Belgium, the Netherlands &amp; France<br><span class="yr">— season 2026 / 27</span></h1>
+    <p class="lede">Every event from the participant-volume ranking, placed on its race day. Editions still to come in 2026 stay in 2026; editions already run this year are shown at their 2027 date. A solid bib = confirmed date; a hatched bib with ≈ = not yet officially published (the event's usual weekend is shown). Filter by country, type or year, or search.</p>
+    <div class="legend">
+      <span class="k"><span class="dot be"></span>Belgium</span>
+      <span class="k"><span class="dot nl"></span>Netherlands</span>
+      <span class="k"><span class="dot fr"></span>France</span>
+      <span class="k" style="margin-left:6px"><span class="tent"></span>≈ usual weekend (date unconfirmed)</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="s-total">76</div><div class="lab">Races</div></div>
+      <div class="stat"><div class="num" id="s-shown">76</div><div class="lab">Shown</div></div>
+      <div class="stat"><div class="num" id="s-2026">—</div><div class="lab">In 2026</div></div>
+      <div class="stat"><div class="num" id="s-2027">—</div><div class="lab">In 2027</div></div>
+      <div class="stat"><div class="num" id="s-conf">—</div><div class="lab">Confirmed dates</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="inner">
+    <div class="group" id="g-country">
+      <span class="glab">Country</span>
+      <button class="chip" data-f="country" data-v="all" aria-pressed="true">All</button>
+      <button class="chip be" data-f="country" data-v="BE" aria-pressed="false">Belgium</button>
+      <button class="chip nl" data-f="country" data-v="NL" aria-pressed="false">Netherlands</button>
+      <button class="chip fr" data-f="country" data-v="FR" aria-pressed="false">France</button>
+    </div>
+    <div class="group" id="g-cat">
+      <span class="glab">Type</span>
+      <button class="chip" data-f="cat" data-v="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="cat" data-v="marathon" aria-pressed="false">Marathon</button>
+      <button class="chip" data-f="cat" data-v="half" aria-pressed="false">Half</button>
+      <button class="chip" data-f="cat" data-v="road" aria-pressed="false">Road 10mi–20K</button>
+      <button class="chip" data-f="cat" data-v="trail" aria-pressed="false">Trail</button>
+      <button class="chip" data-f="cat" data-v="ultra" aria-pressed="false">Ultra</button>
+    </div>
+    <div class="group" id="g-year">
+      <span class="glab">Year</span>
+      <button class="chip" data-f="year" data-v="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="year" data-v="2026" aria-pressed="false">2026</button>
+      <button class="chip" data-f="year" data-v="2027" aria-pressed="false">2027</button>
+    </div>
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Search a race or city…" aria-label="Search races">
+    </label>
+  </div>
+</div>
+
+<main id="main"></main>
+<div class="empty" id="empty">No races match these filters.</div>
+
+<footer>
+  <div class="note">
+    <b>About the dates (re-checked June 2026).</b> Solid bibs are confirmed by organisers / Golazo / EnergyVision / official calendars (e.g. TREK Antwerp 18 Oct, Dam tot Damloop 20 Sep, TCS Amsterdam 18 Oct, ASML Eindhoven 10–11 Oct, Zevenheuvelenloop 15 Nov, Kustmarathon 3 Oct, Berenloop 1 Nov, 20 km de Paris 11 Oct, Run In Lyon 4 Oct, Médoc 5 Sep, Rennes 18 Oct, Toulouse 1 Nov, Nice-Cannes &amp; Bordeaux 8 Nov, SaintéLyon 28–29 Nov, La Rochelle 29 Nov, UTMB 24–30 Aug, La Parisienne 13 Sep, Paris-Versailles 27 Sep, 20 km de Bruxelles 30 May 2027). <b>Hatched bibs (≈)</b> aren't officially published yet, so the event's usual weekend is shown — all 2027 spring races plus, in 2026, the 4 Mijl van Groningen, Marseille-Cassis, Festival des Templiers, Grand Raid de la Réunion, Chouffe Trail, UTDS Spa, Tilburg Ten Miles, Warandeloop and Bredase Singelloop. Note: <b>Beer Lovers' Marathon</b> runs in mid-May (its 2026 edition already ran on 16 May, so it sits in 2027), and the <b>Brussels marathon</b> now reroutes around the city centre with its 2026 date unconfirmed. Reconfirm on the official site before booking. <b>Added events:</b> the BRITA Urban Trails (Brussels 28 Jun, Gent 25 Oct, Antwerp 15 Nov 2026) and Odysséa Paris (3–4 Oct), L'Ultra Marin (25–28 Jun) and Marathon du Mont-Blanc (~28 Jun) are confirmed; Brussels Ekiden, Semi de Lille, 10 km Paris Centre and Semi de Boulogne-Billancourt are indicative; Scania Zwolle (2026 ran 13 Jun), Zandvoort, KPMG Amstelveen, Prom'Classic de Nice, Sine Qua Non Run and Lyon Urban Trail already ran in 2026 so they sit at their 2027 dates. Full notes are in the companion spreadsheet.
+  </div>
+</footer>
+
+<script>
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const CC={BE:"be",NL:"nl",FR:"fr"};
+// st: C=confirmed, P=indicative(2026 pattern), E=estimated(2027 not published)
+const EV=[
+// BELGIUM
+{n:"Trail des Fantômes",c:"BE",cat:"trail",city:"La Roche-en-Ardenne",p:"~2,200",d:"2026-08-08",st:"C",note:"8–9 Aug"},
+{n:"Chouffe Trail",c:"BE",cat:"trail",city:"Houffalize",p:"~2–3k",d:"2026-08-15",st:"P"},
+{n:"Jogging Ville de Namur (EnergyVision)",c:"BE",cat:"road",city:"Namur",p:"~3–5k",d:"2026-09-13",st:"C"},
+{n:"Gent 10 Mijl",c:"BE",cat:"road",city:"Ghent",p:"~4–6k",d:"2026-09-13",st:"P"},
+{n:"Semi-Marathon de Nivelles (EnergyVision)",c:"BE",cat:"half",city:"Nivelles",p:"~3–5k",d:"2026-09-20",st:"C"},
+{n:"Dwars door Mechelen (EnergyVision)",c:"BE",cat:"road",city:"Mechelen",p:"~3–5k",d:"2026-09-27",st:"C"},
+{n:"EnergyVision Dwars door Hasselt",c:"BE",cat:"road",city:"Hasselt",p:"~14,000",d:"2026-10-11",st:"C"},
+{n:"TREK Antwerp Marathon",c:"BE",cat:"marathon",city:"Antwerp",p:"~20,000",d:"2026-10-18",st:"C"},
+{n:"Brussels Airport Marathon & Half",c:"BE",cat:"marathon",city:"Brussels (periphery)",p:"~18,500",d:"2026-10-25",st:"P",note:"route now avoids centre"},
+{n:"Ultra-Trail des Sources (UTDS)",c:"BE",cat:"ultra",city:"Spa",p:"~1–2k",d:"2026-07-04",st:"P",note:"unverified"},
+{n:"EnergyVision Crêtes de Spa",c:"BE",cat:"trail",city:"Spa",p:"~1–2k",d:"2027-03-27",st:"E"},
+{n:"Sofico Gent Marathon",c:"BE",cat:"marathon",city:"Ghent",p:"~18,000",d:"2027-03-28",st:"E"},
+{n:"Baloise Antwerp 10 Miles",c:"BE",cat:"road",city:"Antwerp",p:"~40,000",d:"2027-04-25",st:"E"},
+{n:"EnergyVision Knokke Run",c:"BE",cat:"half",city:"Knokke-Heist",p:"~4–6k",d:"2027-05-01",st:"E"},
+{n:"Great Breweries Marathon",c:"BE",cat:"trail",city:"Bornem area",p:"~2–3k",d:"2027-05-02",st:"E"},
+{n:"EnergyVision Genk Loopt",c:"BE",cat:"road",city:"Genk",p:"~5,000",d:"2027-05-02",st:"E"},
+{n:"Dwars door Brugge (EnergyVision)",c:"BE",cat:"road",city:"Bruges",p:"~8,500",d:"2027-05-09",st:"E"},
+{n:"Beer Lovers' Marathon",c:"BE",cat:"marathon",city:"Liège",p:"~1–2k",d:"2027-05-15",st:"E",note:"2026 ed. ran 16 May"},
+{n:"EnergyVision Stadsloop Gent",c:"BE",cat:"road",city:"Ghent",p:"~5,000",d:"2027-05-16",st:"E"},
+{n:"20 km de Bruxelles",c:"BE",cat:"road",city:"Brussels",p:"~48,900",d:"2027-05-30",st:"C"},
+// NETHERLANDS
+{n:"CZ Tilburg Ten Miles",c:"NL",cat:"road",city:"Tilburg",p:"~16–18k",d:"2026-09-27",st:"P",note:"hist. early Sep"},
+{n:"Dam tot Damloop",c:"NL",cat:"road",city:"Amsterdam → Zaandam",p:"~48,800",d:"2026-09-20",st:"C"},
+{n:"Kustmarathon Zeeland",c:"NL",cat:"trail",city:"Zoutelande / Walcheren",p:"~5–9k",d:"2026-10-03",st:"C",note:"Sat · beach/dune"},
+{n:"Singelloop Utrecht",c:"NL",cat:"road",city:"Utrecht",p:"~15,000",d:"2026-10-04",st:"C"},
+{n:"Bredase Singelloop",c:"NL",cat:"road",city:"Breda",p:"~20–25k",d:"2026-10-04",st:"P"},
+{n:"ASML Marathon Eindhoven",c:"NL",cat:"marathon",city:"Eindhoven",p:"~38,000",d:"2026-10-11",st:"C",note:"10–11 Oct"},
+{n:"Menzis 4 Mijl van Groningen",c:"NL",cat:"road",city:"Haren → Groningen",p:"~28,500",d:"2026-10-11",st:"P"},
+{n:"TCS Amsterdam Marathon",c:"NL",cat:"marathon",city:"Amsterdam",p:"~48,200",d:"2026-10-18",st:"C"},
+{n:"Berenloop Terschelling",c:"NL",cat:"marathon",city:"Terschelling",p:"~5–6k",d:"2026-11-01",st:"C"},
+{n:"NN Zevenheuvelenloop",c:"NL",cat:"road",city:"Nijmegen",p:"~25–30k",d:"2026-11-15",st:"C"},
+{n:"Warandeloop",c:"NL",cat:"road",city:"Tilburg",p:"~5–6k",d:"2026-11-28",st:"P"},
+{n:"Egmond Halve Marathon",c:"NL",cat:"half",city:"Egmond aan Zee",p:"~18–20k",d:"2027-01-10",st:"E"},
+{n:"Groet uit Schoorl Run",c:"NL",cat:"road",city:"Schoorl",p:"~6–8k",d:"2027-02-07",st:"E"},
+{n:"20 van Alphen",c:"NL",cat:"road",city:"Alphen a/d Rijn",p:"~6–8k",d:"2027-02-27",st:"E"},
+{n:"NN CPC Loop Den Haag",c:"NL",cat:"half",city:"The Hague",p:"~32,400",d:"2027-03-14",st:"E"},
+{n:"Venloop",c:"NL",cat:"half",city:"Venlo",p:"~16–18k",d:"2027-03-28",st:"E"},
+{n:"NN Marathon Rotterdam",c:"NL",cat:"marathon",city:"Rotterdam",p:"~18,000",d:"2027-04-11",st:"E"},
+{n:"HiPRO Utrecht Marathon",c:"NL",cat:"marathon",city:"Utrecht",p:"~18–20k",d:"2027-04-18",st:"E"},
+{n:"Enschede Marathon",c:"NL",cat:"marathon",city:"Enschede",p:"~8–10k",d:"2027-04-25",st:"E"},
+{n:"Leiden Marathon",c:"NL",cat:"marathon",city:"Leiden",p:"~10k+",d:"2027-05-23",st:"E"},
+// FRANCE
+{n:"HOKA UTMB Mont-Blanc",c:"FR",cat:"ultra",city:"Chamonix",p:">10,000",d:"2026-08-28",st:"C",note:"24–30 Aug week"},
+{n:"Marathon du Médoc",c:"FR",cat:"marathon",city:"Pauillac (Médoc)",p:"~8,500",d:"2026-09-05",st:"C",note:"Sat · wine/costume"},
+{n:"La Parisienne",c:"FR",cat:"road",city:"Paris",p:"~40,000",d:"2026-09-13",st:"C",note:"11–13 Sep"},
+{n:"Paris–Versailles (La Grande Classique)",c:"FR",cat:"road",city:"Paris → Versailles",p:"~20–25k",d:"2026-09-27",st:"C"},
+{n:"Run In Lyon",c:"FR",cat:"marathon",city:"Lyon",p:"~30,000",d:"2026-10-04",st:"C"},
+{n:"20 km de Paris",c:"FR",cat:"road",city:"Paris",p:"~25,000",d:"2026-10-11",st:"C"},
+{n:"Festival des Templiers",c:"FR",cat:"trail",city:"Millau",p:"~9–10k",d:"2026-10-16",st:"P",note:"weekend"},
+{n:"Marathon Vert de Rennes",c:"FR",cat:"marathon",city:"Rennes",p:"~10–12k",d:"2026-10-18",st:"C"},
+{n:"Grand Raid de la Réunion (Diagonale des Fous)",c:"FR",cat:"ultra",city:"La Réunion",p:"~6–8k",d:"2026-10-22",st:"P"},
+{n:"Marseille–Cassis",c:"FR",cat:"road",city:"Marseille → Cassis",p:"~18–20k",d:"2026-10-25",st:"P"},
+{n:"Toulouse Métropole Run Expérience",c:"FR",cat:"marathon",city:"Toulouse",p:"~30,000",d:"2026-11-01",st:"C"},
+{n:"Marathon Nice–Cannes",c:"FR",cat:"marathon",city:"Nice → Cannes",p:"~18,000",d:"2026-11-08",st:"C"},
+{n:"Marathon / Semi de Bordeaux",c:"FR",cat:"marathon",city:"Bordeaux",p:"~24,000",d:"2026-11-08",st:"C"},
+{n:"Asics SaintéLyon",c:"FR",cat:"trail",city:"Saint-Étienne → Lyon",p:"~20,000",d:"2026-11-28",st:"C",note:"night · 28–29 Nov"},
+{n:"Marathon de La Rochelle – Serge Vigot",c:"FR",cat:"marathon",city:"La Rochelle",p:"~15,000",d:"2026-11-29",st:"C"},
+{n:"Harmonie Mutuelle Semi de Paris",c:"FR",cat:"half",city:"Paris",p:"~47,500",d:"2027-03-07",st:"E"},
+{n:"EcoTrail de Paris",c:"FR",cat:"trail",city:"Paris (Saint-Cloud)",p:"~8–10k",d:"2027-03-20",st:"E"},
+{n:"Schneider Electric Marathon de Paris",c:"FR",cat:"marathon",city:"Paris",p:"~54,000",d:"2027-04-11",st:"E"},
+{n:"Marathon de Nantes",c:"FR",cat:"marathon",city:"Nantes",p:"~15,000",d:"2027-04-25",st:"E"},
+{n:"MaXi-Race (Lake Annecy)",c:"FR",cat:"trail",city:"Annecy",p:"~8–10k",d:"2027-05-29",st:"E"},
+// --- added events ---
+{n:"BRITA Urban Trail Brussels",c:"BE",cat:"trail",city:"Brussels",p:"~5,500",d:"2026-06-28",st:"C"},
+{n:"BRITA Urban Trail Gent",c:"BE",cat:"trail",city:"Ghent",p:"~4,000",d:"2026-10-25",st:"C"},
+{n:"Brussels Ekiden",c:"BE",cat:"road",city:"Brussels (Laeken)",p:"~5,400",d:"2026-10-15",st:"P",note:"marathon relay"},
+{n:"BRITA Urban Trail Antwerp",c:"BE",cat:"trail",city:"Antwerp",p:"~10,000",d:"2026-11-15",st:"C"},
+{n:"Scania Halve Marathon Zwolle",c:"NL",cat:"half",city:"Zwolle",p:"~10,500",d:"2027-06-12",st:"E",note:"2026 ed. ran 13 Jun"},
+{n:"KPMG Lentemarathon Amstelveen",c:"NL",cat:"marathon",city:"Amstelveen",p:"~10,000+",d:"2027-03-14",st:"E"},
+{n:"Zandvoort Circuit Run",c:"NL",cat:"road",city:"Zandvoort",p:"~18,000",d:"2027-03-28",st:"E"},
+{n:"L'Ultra Marin – Golfe du Morbihan",c:"FR",cat:"ultra",city:"Vannes / Morbihan",p:"~10,000",d:"2026-06-25",st:"C",note:"raid week 25–28 Jun"},
+{n:"Marathon du Mont-Blanc",c:"FR",cat:"trail",city:"Chamonix",p:"~10,000",d:"2026-06-28",st:"C",note:"festival 26–28 Jun"},
+{n:"Odysséa Paris",c:"FR",cat:"road",city:"Paris (Bois de Vincennes)",p:"~50,000",d:"2026-10-04",st:"C",note:"3–4 Oct · run/walk"},
+{n:"Semi-Marathon international de Lille",c:"FR",cat:"half",city:"Lille",p:"~18,000",d:"2026-10-25",st:"P",note:"2026 relaunch w/ marathon"},
+{n:"10 km HOKA Paris Centre",c:"FR",cat:"road",city:"Paris",p:"~16,000",d:"2026-11-15",st:"P"},
+{n:"Semi-Marathon de Boulogne-Billancourt",c:"FR",cat:"half",city:"Boulogne-Billancourt",p:"~12,000",d:"2026-11-15",st:"P"},
+{n:"Prom'Classic de Nice",c:"FR",cat:"road",city:"Nice",p:"~15,000",d:"2027-01-10",st:"E",note:"2026 ed. early Jan"},
+{n:"Sine Qua Non Run",c:"FR",cat:"road",city:"Paris",p:"~10,000",d:"2027-03-27",st:"E",note:"2026 ed. ran 28 Mar"},
+{n:"Lyon Urban Trail",c:"FR",cat:"trail",city:"Lyon",p:"~9,000",d:"2027-03-29",st:"E",note:"2026 ed. ran 29 Mar"},
+];
+
+EV.forEach(e=>{const [Y,M,D]=e.d.split("-").map(Number);e.Y=Y;e.M=M-1;e.D=D;e.wd=WD[new Date(Y,M-1,D).getDay()];e.t=e.st!=="C";});
+EV.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.n.localeCompare(b.n));
+
+const F={country:"all",cat:"all",year:"all",q:""};
+const main=document.getElementById("main"), empty=document.getElementById("empty");
+function pass(e){
+  if(F.country!=="all"&&e.c!==F.country)return false;
+  if(F.cat!=="all"&&e.cat!==F.cat)return false;
+  if(F.year!=="all"&&String(e.Y)!==F.year)return false;
+  if(F.q){const s=(e.n+" "+e.city).toLowerCase();if(!s.includes(F.q))return false;}
+  return true;
+}
+function catLabel(c){return c==="road"?"Road":c==="half"?"Half":c[0].toUpperCase()+c.slice(1);}
+function render(){
+  const list=EV.filter(pass);
+  document.getElementById("s-shown").textContent=list.length;
+  main.innerHTML=""; empty.classList.toggle("show",list.length===0);
+  let curY=null,curM=null,mRows;
+  list.forEach(e=>{
+    if(e.Y!==curY){
+      curY=e.Y;curM=null;
+      const inYear=list.filter(x=>x.Y===curY).length;
+      const yh=document.createElement("div");yh.className="yearhead";
+      yh.innerHTML=`<h2>${curY}</h2><span class="sub">${inYear} race${inYear>1?"s":""}</span>`;
+      main.appendChild(yh);
+      const r=document.createElement("div");r.className="yearrule";main.appendChild(r);
+    }
+    if(e.M!==curM){
+      curM=e.M;
+      const cnt=list.filter(x=>x.Y===curY&&x.M===curM).length;
+      const mo=document.createElement("section");mo.className="month";
+      mo.innerHTML=`<div class="monthhead"><span class="m">${MONTHS[curM]}</span><span class="ct">${cnt}</span><span class="ln"></span></div>`;
+      mRows=document.createElement("div");mRows.className="rows";mo.appendChild(mRows);main.appendChild(mo);
+    }
+    let pill="";
+    if(e.st==="P") pill=`<span class="pill p">≈ ${e.note?e.note:"usual weekend"}</span>`;
+    else if(e.st==="E") pill=`<span class="pill e">2027 · date TBC</span>`;
+    else if(e.note) pill=`<span class="pill" style="background:#EEE9DD">${e.note}</span>`;
+    const card=document.createElement("article");card.className="card";
+    card.innerHTML=`
+      <div class="bib ${e.t?"tent":""}"><div class="holes"><span></span><span></span></div>
+        <div class="d">${e.D}</div><div class="wd">${e.wd}</div><div class="mo">${MONTHS[e.M].slice(0,3)}</div></div>
+      <div class="stripe ${CC[e.c]}"></div>
+      <div class="body">
+        <h3 class="name">${e.n}</h3>
+        <div class="meta">
+          <span class="badge cat-${e.cat}">${catLabel(e.cat)}</span>
+          <span class="place">${e.city}</span>
+          ${pill}
+          <span class="ppl"><span class="ic">▲</span>${e.p}</span>
+        </div>
+      </div>`;
+    mRows.appendChild(card);
+  });
+}
+document.getElementById("s-total").textContent=EV.length;
+document.getElementById("s-2026").textContent=EV.filter(e=>e.Y===2026).length;
+document.getElementById("s-2027").textContent=EV.filter(e=>e.Y===2027).length;
+document.getElementById("s-conf").textContent=EV.filter(e=>e.st==="C").length;
+document.querySelectorAll(".chip").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const f=btn.dataset.f,v=btn.dataset.v;F[f]=v;
+    document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(b=>b.setAttribute("aria-pressed",b===btn?"true":"false"));
+    render();
+  });
+});
+document.getElementById("q").addEventListener("input",e=>{F.q=e.target.value.trim().toLowerCase();render();});
+render();
+</script>
+</body>
+</html>
